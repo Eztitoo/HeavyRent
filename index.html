@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171e28" />
+  <meta name="description" content="HeavyRent: plataforma de cotización, reserva y gestión de inventario de maquinaria pesada." />
+  <title>HeavyRent — Gestión y arriendo de maquinaria pesada</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" data-go="inicio" aria-label="HeavyRent, ir al inicio"><span class="brand-mark">H<span>R</span></span><span>HEAVY<span class="brand-highlight">RENT</span><small>MAQUINARIA PESADA</small></span></a>
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <button type="button" data-go="inicio" class="nav-link active">Inicio</button>
+      <button type="button" data-go="catalogo" class="nav-link">Maquinaria</button>
+      <button type="button" data-go="solicitudes" class="nav-link">Mis solicitudes</button>
+      <button type="button" data-go="administracion" class="nav-link">Administración</button>
+    </nav>
+    <button type="button" class="header-cta" data-go="catalogo">Cotizar arriendo <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
+<div class="demo-ribbon"><div class="container"><strong>Prototipo v1.2 beta</strong></div></div>
+<main>
+  <section class="view" id="view-inicio" aria-labelledby="hero-title">
+    <div class="hero"><div class="hero-shade"><div class="container hero-content">
+      <p class="eyebrow">ARRIENDO Y CONTROL DE FLOTA</p>
+      <h1 id="hero-title">Maquinaria de gran escala.<br/><em>Gestión sin complicaciones.</em></h1>
+      <p class="hero-desc">Un solo lugar para consultar equipos, registrar solicitudes de arriendo y administrar el inventario de maquinaria pesada.</p>
+      <div class="hero-actions"><button type="button" class="btn btn-primary" data-go="catalogo">Explorar maquinaria <span aria-hidden="true">→</span></button><button type="button" class="btn btn-outline-light" data-go="administracion">Ver gestión de inventario</button></div>
+      <p class="hero-note">HeavyRent · Gestión de maquinaria pesada</p>
+    </div></div></div>
+    <div class="container stats-grid"><div><strong>06</strong><span>Equipos iniciales</span></div><div><strong>03</strong><span>Pasos para cotizar</span></div><div><strong>GUI</strong><span>Formularios validados</span></div><div><strong>CLP</strong><span>Tarifas diarias</span></div></div>
+    <div class="container intro-grid"><div><p class="section-kicker">GESTIÓN DE ARRIENDOS</p><h2>Solicitudes claras, información controlada.</h2><p>HeavyRent incorpora validación de datos, selección de fechas y comprobantes para facilitar el registro de solicitudes.</p><button type="button" class="text-button" data-go="catalogo">Ver equipos disponibles <span aria-hidden="true">→</span></button></div><div class="features-grid"><article><b>01</b><h3>Solicitud de arriendo</h3><p>Completa tus datos y las fechas de arriendo en un mismo lugar.</p></article><article><b>02</b><h3>Navegación sencilla</h3><p>Calendarios, filtros y mensajes claros durante cada paso.</p></article><article><b>03</b><h3>Cotización inmediata</h3><p>Calcula el valor estimado y recibe un folio de solicitud.</p></article><article><b>04</b><h3>Control de inventario</h3><p>Registro de equipos con códigos únicos y estados de disponibilidad.</p></article></div></div>
+  </section>
+
+  <section class="view hidden" id="view-catalogo" aria-labelledby="catalog-title">
+    <div class="page-top container"><div><p class="section-kicker">CATÁLOGO DE EQUIPOS</p><h1 id="catalog-title">Maquinaria para cada proyecto.</h1><p>Elige un equipo y consulta su disponibilidad para las fechas solicitadas. Una cotización pendiente no reserva maquinaria.</p></div><span class="page-count" id="catalog-count">6 equipos</span></div>
+    <div class="container filter-bar"><label class="filter-item"><span>Buscar equipo</span><input id="catalog-search" type="search" placeholder="Tipo, marca o modelo" autocomplete="off" /></label><label class="filter-item"><span>Categoría</span><select id="catalog-type"><option value="">Todas las categorías</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select></label><label class="filter-item"><span>Estado</span><select id="catalog-status"><option value="">Todos</option><option value="disponible">Disponibles hoy</option><option value="ocupado">Ocupados hoy</option><option value="mantenimiento">En mantenimiento</option></select></label></div>
+    <div class="container cart-banner hidden" id="cart-banner" aria-live="polite"><div><strong id="cart-count">0 equipos en el carrito</strong><span>Las fechas de arriendo se seleccionan en el siguiente paso.</span></div><button type="button" class="btn btn-primary" id="cart-checkout">Continuar solicitud →</button></div>
+    <div class="container catalog-grid" id="catalog-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="view hidden" id="view-cotizar" aria-labelledby="booking-title">
+    <div class="page-top container"><div><p class="section-kicker">SOLICITUD DE ARRIENDO</p><h1 id="booking-title">Solicitar arriendo.</h1><p>Completa los datos solicitados para registrar tu cotización.</p></div><button type="button" class="btn btn-ghost" data-go="catalogo">← Volver al catálogo</button></div>
+    <div class="container booking-layout">
+      <form id="booking-form" class="panel form-panel" novalidate>
+        <div class="form-section-heading"><span class="step-number">01</span><div><h2>Datos del cliente</h2><p>Campos marcados con * son obligatorios.</p></div></div>
+        <div class="applicant-type" role="group" aria-labelledby="applicant-label"><strong id="applicant-label">¿Quién solicita el arriendo? *</strong>
+          <label><input type="radio" name="client-type" value="persona" checked /> Persona natural</label>
+          <label><input type="radio" name="client-type" value="empresa" /> Empresa</label>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="client-name" id="client-name-label">Nombre completo *</label><input id="client-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Ej.: Camila Torres" required /><small class="error" id="error-name"></small></div>
+          <div class="field"><label for="client-rut" id="client-rut-label">RUN persona *</label><input id="client-rut" name="rut" type="text" maxlength="12" placeholder="12.345.678-5" required /><small class="error" id="error-rut"></small></div>
+          <div class="field"><label for="client-email">Correo electrónico *</label><input id="client-email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="nombre@ejemplo.cl" required /><small class="error" id="error-email"></small></div>
+          <div class="field"><label for="client-phone">Teléfono de contacto *</label><input id="client-phone" name="phone" type="tel" maxlength="12" placeholder="912345678" required /><small class="error" id="error-phone"></small></div>
+          <div class="field wide hidden" id="company-field"><label for="client-company">Razón social de la empresa *</label><input id="client-company" name="company" type="text" maxlength="80" placeholder="Ej.: Constructora Los Andes SpA" /><small class="error" id="error-company"></small></div>
+        </div>
+        <p class="field-help">Para empresas, el RUT corresponde a la empresa y el nombre identifica a la persona de contacto.</p>
+        <hr class="soft-rule" />
+        <div class="form-section-heading"><span class="step-number">02</span><div><h2>Período y ubicación</h2><p>Las fechas se validan y se usan para calcular el total.</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label for="rental-start">Inicio del arriendo *</label><input id="rental-start" type="date" required /><small class="error" id="error-start"></small></div>
+          <div class="field"><label for="rental-end">Devolución estimada *</label><input id="rental-end" type="date" required /><small class="error" id="error-end"></small></div>
+          <div id="availability-feedback" class="field wide availability-feedback" role="status" aria-live="polite"></div>
+          <div class="field wide"><label for="rental-location">Ubicación de la obra *</label><input id="rental-location" type="text" maxlength="120" placeholder="Ej.: San Vicente de Tagua Tagua, Región de O'Higgins" required /><small class="error" id="error-location"></small></div>
+          <div class="field wide"><label for="rental-notes">Observaciones (opcional)</label><textarea id="rental-notes" rows="3" maxlength="300" placeholder="Condiciones de acceso, horario de entrega u otras indicaciones"></textarea><small class="muted">Máximo 300 caracteres.</small></div>
+        </div>
+        <hr class="soft-rule" />
+        <div class="form-section-heading"><span class="step-number">03</span><div><h2>Confirmación de la solicitud</h2><p>Revisa el detalle antes de enviar.</p></div></div>
+        <label class="check-row"><input id="accept-terms" type="checkbox" /><span>Acepto que los datos de esta solicitud se almacenen en este navegador. *</span></label><small class="error" id="error-terms"></small>
+        <div id="form-summary-error" class="form-summary-error hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary submit-btn">Registrar solicitud <span aria-hidden="true">→</span></button>
+        <p class="form-footnote">La solicitud queda pendiente de confirmación administrativa. La facturación se realiza mediante un sistema externo.</p>
+      </form>
+      <aside class="panel summary-panel"><p class="section-kicker">RESUMEN DE ARRIENDO</p><div id="selected-equipment" class="selected-equipment"></div><div class="summary-lines"><div><span>Tarifa por día</span><strong id="summary-rate">—</strong></div><div><span>Días de arriendo</span><strong id="summary-days">—</strong></div><div class="total-line"><span>Total estimado</span><strong id="summary-total">—</strong></div></div><p class="summary-note">Total estimado, sujeto a confirmación de Administración. Facturación y emisión de documentos tributarios en un sistema externo.</p></aside>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-comprobante" aria-labelledby="receipt-title">
+    <div class="container receipt-wrap"><article class="panel receipt-card"><div class="receipt-icon" aria-hidden="true">✓</div><p class="section-kicker">SOLICITUD REGISTRADA</p><h1 id="receipt-title">Tu cotización fue registrada.</h1><p>Tu solicitud fue recibida. Administración revisará la información y confirmará la reserva según disponibilidad.</p><div id="receipt-details" class="receipt-details"></div><div class="receipt-buttons"><button type="button" id="demo-approve" class="btn btn-primary">Simular pago aprobado</button><button type="button" id="demo-reject" class="btn btn-outline-dark">Simular pago rechazado</button></div><div id="payment-result" class="payment-result" role="status" aria-live="polite"></div><button type="button" data-go="catalogo" class="text-button">Solicitar otra máquina →</button></article></div>
+  </section>
+
+  <section class="view hidden" id="view-solicitudes" aria-labelledby="requests-title">
+    <div class="page-top container"><div><p class="section-kicker">ESTADO DE SOLICITUDES</p><h1 id="requests-title">Seguimiento de solicitudes.</h1><p>Ingresa el RUT o RUN utilizado al cotizar para consultar el estado de tus solicitudes.</p></div></div>
+    <div class="container"><div class="panel requests-panel"><div class="filter-bar compact"><label class="filter-item"><span>RUT de consulta</span><input type="text" id="lookup-rut" maxlength="12" placeholder="12.345.678-5" /></label><button class="btn btn-primary" type="button" id="lookup-btn">Consultar solicitudes</button></div><div id="lookup-results" aria-live="polite" class="lookup-results"><div class="empty-state">Ingresa tu RUT o RUN para consultar tus solicitudes.</div></div></div></div>
+  </section>
+
+  <section class="view hidden" id="view-administracion" aria-labelledby="admin-title">
+    <div class="page-top container"><div><p class="section-kicker">PANEL ADMINISTRATIVO</p><h1 id="admin-title">Gestión del inventario.</h1><p>Control de maquinaria, búsqueda avanzada, reservas confirmadas y estado de ocupación según fechas.</p></div></div>
+    <div class="container admin-notice"><strong>Prototipo v1.2 beta — Registro</strong></div>
+    <div class="container admin-layout">
+      <form id="inventory-form" class="panel form-panel" novalidate><div class="form-section-heading"><span class="step-number">+</span><div><h2>Registrar maquinaria</h2><p>Nuevo equipo en el inventario de HeavyRent.</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label for="machine-code">Código interno *</label><input id="machine-code" maxlength="12" placeholder="HR-007" required/><small class="error" id="error-code"></small></div>
+          <div class="field"><label for="machine-type">Tipo de equipo *</label><select id="machine-type"><option value="">Seleccionar tipo</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select><small class="error" id="error-type"></small></div>
+          <div class="field"><label for="machine-brand">Marca *</label><input id="machine-brand" maxlength="45" placeholder="Ej.: Komatsu" required/><small class="error" id="error-brand"></small></div>
+          <div class="field"><label for="machine-model">Modelo *</label><input id="machine-model" maxlength="45" placeholder="Ej.: PC210" required/><small class="error" id="error-model"></small></div>
+          <div class="field"><label for="machine-year">Año *</label><input id="machine-year" type="number" min="1990" max="2030" placeholder="2023" required/><small class="error" id="error-year"></small></div>
+          <div class="field"><label for="machine-rate">Tarifa diaria (CLP) *</label><input id="machine-rate" type="number" step="1000" min="50000" max="10000000" placeholder="180000" required/><small class="error" id="error-rate"></small></div>
+          <div class="field wide"><label for="machine-status">Estado *</label><select id="machine-status"><option value="disponible">Disponible</option><option value="mantenimiento">En mantenimiento</option></select></div>
+        </div>
+        <p class="field-help">El estado «Ocupado» se calcula automáticamente cuando una reserva confirmada está vigente; no se asigna manualmente.</p>
+        <button type="submit" class="btn btn-primary submit-btn">Guardar maquinaria <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="panel admin-data-panel"><div class="admin-panel-head"><h2>Inventario registrado</h2><small id="admin-count">0 equipos</small></div>
+        <div class="admin-filters" aria-label="Buscar y filtrar maquinaria">
+          <label class="filter-item admin-search"><span>Buscar maquinaria</span><input id="admin-search" type="search" placeholder="Código, tipo, marca o modelo" autocomplete="off" /></label>
+          <label class="filter-item"><span>Tipo</span><select id="admin-type"><option value="">Todos los tipos</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select></label>
+          <label class="filter-item"><span>Marca</span><select id="admin-brand"><option value="">Todas las marcas</option></select></label>
+          <label class="filter-item"><span>Estado hoy</span><select id="admin-status"><option value="">Todos los estados</option><option value="disponible">Disponible</option><option value="ocupado">Ocupado</option><option value="mantenimiento">Mantención</option></select></label>
+        </div>
+        <p class="admin-help">«Ocupado» aparece automáticamente cuando existe una reserva confirmada vigente. Usa la lupa para consultar fechas y datos de la solicitud.</p>
+        <div class="table-scroll"><table><thead><tr><th>Código</th><th>Equipo</th><th>Tarifa/día</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="inventory-table"></tbody></table></div><hr class="soft-rule"/><h2>Solicitudes recibidas</h2><div id="admin-orders" class="admin-orders"></div></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">HEAVY<span>RENT</span><small>MAQUINARIA PESADA</small></div><p>Cotizaciones, reservas y control de inventario de maquinaria pesada en un solo lugar.</p><div><strong>Cobertura</strong><span>Región de O'Higgins, Chile</span></div></div><div class="container footer-bottom"><span>© 2026 HeavyRent · Gestión de arriendos</span><span>Cotizaciones · Reservas · Inventario</span></div></footer>
+<dialog id="machine-detail-modal" class="machine-dialog" aria-labelledby="machine-detail-title">
+  <div class="dialog-head"><div><p class="section-kicker">FICHA DE MAQUINARIA</p><h2 id="machine-detail-title">Detalle de equipo</h2></div><button id="close-machine-detail" type="button" class="dialog-close" aria-label="Cerrar detalle">×</button></div>
+  <div id="machine-detail-content"></div>
+  <div class="dialog-footer"><button type="button" class="btn btn-outline-dark" id="close-machine-detail-bottom">Cerrar</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="validation.js"></script><script src="app.js"></script>
+</body>
+</html>
